@@ -3,26 +3,23 @@ package com.example.mars_hafiz.pertemuan4
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
-import android.util.Log
-import android.view.View
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.mars_hafiz.R
 import com.example.mars_hafiz.databinding.ActivityFourthBinding
 
 class FourthActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityFourthBinding
+    private lateinit var menuAdapter: MenuAdapter
+    private lateinit var allMenu: List<MenuModel>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Log.e("onCreate", "{FourthActivity} dibuat pertama kali")
-
         enableEdgeToEdge()
-
         binding = ActivityFourthBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -32,82 +29,36 @@ class FourthActivity : AppCompatActivity() {
             insets
         }
 
-        // Tombol Kembali
+        allMenu = listOf(
+            MenuModel("Kopi Gadoca", "Rp 18.000", R.drawable.gadoca),
+            MenuModel("Roti Bakar", "Rp 15.000", R.drawable.gadoca),
+            MenuModel("Matcha Latte", "Rp 22.000", R.drawable.gadoca),
+            MenuModel("Americano Ice", "Rp 16.000", R.drawable.gadoca),
+            MenuModel("Croissant Cokelat", "Rp 20.000", R.drawable.gadoca),
+            MenuModel("Boba Milk Tea", "Rp 24.000", R.drawable.gadoca),
+            MenuModel("French Fries", "Rp 14.000", R.drawable.gadoca)
+        )
+
+        menuAdapter = MenuAdapter(allMenu)
+        binding.rvMenu.layoutManager = LinearLayoutManager(this)
+        binding.rvMenu.adapter = menuAdapter
+
         binding.btnKembali.setOnClickListener {
             finish()
         }
-
-        // Toast Notifikasi Pesanan
-        binding.btnPesan1.setOnClickListener {
-            Toast.makeText(this, "Kopi Gadoca telah ditambahkan ke pesanan!", Toast.LENGTH_SHORT).show()
-        }
-
-        binding.btnPesan2.setOnClickListener {
-            Toast.makeText(this, "Roti Bakar telah ditambahkan ke pesanan!", Toast.LENGTH_SHORT).show()
-        }
-
-        binding.btnPesan3.setOnClickListener {
-            Toast.makeText(this, "Matcha Latte telah ditambahkan ke pesanan!", Toast.LENGTH_SHORT).show()
-        }
-
-        binding.btnPesan4.setOnClickListener {
-            Toast.makeText(this, "Americano Ice telah ditambahkan ke pesanan!", Toast.LENGTH_SHORT).show()
-        }
-
-        binding.btnPesan5.setOnClickListener {
-            Toast.makeText(this, "Croissant Cokelat telah ditambahkan ke pesanan!", Toast.LENGTH_SHORT).show()
-        }
-
-        binding.btnPesan6.setOnClickListener {
-            Toast.makeText(this, "Boba Milk Tea telah ditambahkan ke pesanan!", Toast.LENGTH_SHORT).show()
-        }
-
-        binding.btnPesan7.setOnClickListener {
-            Toast.makeText(this, "French Fries telah ditambahkan ke pesanan!", Toast.LENGTH_SHORT).show()
-        }
-
-        val name = intent.getStringExtra("name")
-        val from = intent.getStringExtra("from")
-        val age = intent.getIntExtra("age", 0)
-        Log.e("Data Intent", "Nama: $name, Usia: $age, Asal: $from")
-
-        // 🎯 FITUR PENCARIAN MENU REAL-TIME
-        val menuList = listOf(
-            Pair(binding.cardItem1, binding.tvMenu1.text.toString()),
-            Pair(binding.cardItem2, binding.tvMenu2.text.toString()),
-            Pair(binding.cardItem3, binding.tvMenu3.text.toString()),
-            Pair(binding.cardItem4, binding.tvMenu4.text.toString()),
-            Pair(binding.cardItem5, binding.tvMenu5.text.toString()),
-            Pair(binding.cardItem6, binding.tvMenu6.text.toString()),
-            Pair(binding.cardItem7, binding.tvMenu7.text.toString())
-        )
 
         binding.etSearchMenu.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
 
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 val query = s.toString().lowercase().trim()
-
-                for ((cardView, menuName) in menuList) {
-                    if (menuName.lowercase().contains(query)) {
-                        cardView.visibility = View.VISIBLE
-                    } else {
-                        cardView.visibility = View.GONE
-                    }
+                val filtered = allMenu.filter {
+                    it.nama.lowercase().contains(query)
                 }
+                menuAdapter.filterList(filtered)
             }
 
             override fun afterTextChanged(s: Editable?) {}
         })
-    }
-
-    override fun onStart() {
-        super.onStart()
-        Log.e("onStart", "onStart: {FourthActivity} terlihat di layar")
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        Log.e("onDestroy", "{FourthActivity} dihapus dari stack")
     }
 }

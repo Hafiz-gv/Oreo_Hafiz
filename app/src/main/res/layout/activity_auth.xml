@@ -1,16 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:padding="24dp"
+    tools:context=".AuthActivity">
 
     <ImageView
         android:layout_width="80dp"
         android:layout_height="80dp"
+        android:contentDescription="Logo Gadocaa"
         android:src="@drawable/gadoca" />
 
     <TextView
@@ -18,21 +22,23 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:text="Masuk ke Gadocaa"
-        android:textColor="#1C1B1F"
+        android:textColor="?attr/colorOnSurface"
         android:textSize="22sp"
-        android:textStyle="bold"
-        tools:ignore="HardcodedText" />
+        android:textStyle="bold" />
 
     <EditText
         android:id="@+id/etUsername"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:autofillHints="username"
-        android:hint="Username"
-        android:inputType="text"
+        android:autofillHints="emailAddress"
+        android:background="?attr/colorSurfaceContainerHigh"
+        android:hint="Email"
+        android:inputType="textEmailAddress"
         android:minHeight="48dp"
-        tools:ignore="HardcodedText" />
+        android:padding="12dp"
+        android:textColor="?attr/colorOnSurface"
+        android:textColorHint="?attr/colorOnSurfaceVariant" />
 
     <EditText
         android:id="@+id/etPassword"
@@ -40,26 +46,33 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:autofillHints="password"
+        android:background="?attr/colorSurfaceContainerHigh"
         android:hint="Password"
         android:inputType="textPassword"
         android:minHeight="48dp"
-        tools:ignore="HardcodedText" />
+        android:padding="12dp"
+        android:textColor="?attr/colorOnSurface"
+        android:textColorHint="?attr/colorOnSurfaceVariant" />
 
     <Button
         android:id="@+id/btnLogin"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="52dp"
         android:layout_marginTop="20dp"
+        android:backgroundTint="#0B1A30"
         android:text="Login"
-        tools:ignore="HardcodedText" />
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        app:cornerRadius="12dp" />
 
     <Button
         android:id="@+id/btnRegister"
         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="52dp"
         android:layout_marginTop="10dp"
         android:text="Daftar Akun Baru"
-        tools:ignore="HardcodedText" />
+        android:textColor="?attr/colorPrimary"
+        app:cornerRadius="12dp" />
 
 </LinearLayout>

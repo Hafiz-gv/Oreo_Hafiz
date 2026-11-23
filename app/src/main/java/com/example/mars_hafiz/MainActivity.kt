@@ -11,6 +11,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.mars_hafiz.databinding.ActivityMainBinding
 import com.example.mars_hafiz.pertemuan4.FourthActivity
+import com.example.mars_hafiz.pertemuan_5.FifthActivity
 
 class MainActivity : AppCompatActivity() {
 
@@ -31,6 +32,10 @@ class MainActivity : AppCompatActivity() {
         }
 
         val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
+        val userNama = sharedPref.getString("user_nama", null)
+        if (!userNama.isNullOrEmpty()) {
+            binding.tvWelcome.text = "Selamat Datang, $userNama!"
+        }
 
         // Tombol Logout dengan AlertDialog
         binding.btnLogout.setOnClickListener {
@@ -47,18 +52,15 @@ class MainActivity : AppCompatActivity() {
                 .show()
         }
 
-        // Tombol Menuju Katalog (FourthActivity) dengan Intent Extra
+        // Tombol Menuju Katalog (FourthActivity)
         binding.btnToFourth.setOnClickListener {
             val intent = Intent(this, FourthActivity::class.java)
-            intent.putExtra("name", "Politeknik Caltex Rumbai")
-            intent.putExtra("from", "Rumbai")
-            intent.putExtra("age", 25)
             startActivity(intent)
         }
 
-        // Tombol Menuju Pesanan Saya
+        // Tombol Menuju Pesanan Saya (FifthActivity)
         binding.btnToFifth.setOnClickListener {
-            val intent = Intent(this, FourthActivity::class.java)
+            val intent = Intent(this, FifthActivity::class.java)
             startActivity(intent)
         }
 
@@ -71,7 +73,7 @@ class MainActivity : AppCompatActivity() {
                     true
                 }
                 R.id.navigation_pesanan -> {
-                    val intent = Intent(this, FourthActivity::class.java)
+                    val intent = Intent(this, FifthActivity::class.java)
                     startActivity(intent)
                     true
                 }

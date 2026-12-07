@@ -64,6 +64,12 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
+        // Tombol Menuju Kamera & QR Code (ThirteenthActivity)
+        binding.btnToThirteenth.setOnClickListener {
+            val intent = Intent(this, com.example.mars_hafiz.pertemuan_13.ThirteenthActivity::class.java)
+            startActivity(intent)
+        }
+
         // Bottom Navigation Bar
         binding.bottomNavigation.selectedItemId = R.id.navigation_home
         binding.bottomNavigation.setOnItemSelectedListener { item ->

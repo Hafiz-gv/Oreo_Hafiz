@@ -68,7 +68,14 @@ class FourthActivity : AppCompatActivity() {
             listMenu = emptyList(),
             onPesanClick = { menu -> showOrderDialog(menu) },
             onEditClick = { menu -> showMenuDialog(menu) },
-            onDeleteClick = { menu -> confirmDeleteMenu(menu) }
+            onDeleteClick = { menu -> confirmDeleteMenu(menu) },
+            onItemClick = { menu ->
+                val intent = android.content.Intent(this, com.example.mars_hafiz.MenuDetailActivity::class.java)
+                intent.putExtra("NAMA_MENU", menu.nama_menu)
+                intent.putExtra("HARGA_MENU", menu.harga)
+                intent.putExtra("DESKRIPSI_MENU", menu.deskripsi)
+                startActivity(intent)
+            }
         )
         binding.rvMenu.layoutManager = LinearLayoutManager(this)
         binding.rvMenu.adapter = menuAdapter

@@ -11,6 +11,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.mars_hafiz.databinding.ActivityMainBinding
 import com.example.mars_hafiz.pertemuan4.FourthActivity
+import com.example.mars_hafiz.pertemuan_13.ThirteenthActivity
 import com.example.mars_hafiz.pertemuan_5.FifthActivity
 
 class MainActivity : AppCompatActivity() {
@@ -37,6 +38,12 @@ class MainActivity : AppCompatActivity() {
             binding.tvWelcome.text = "Selamat Datang, $userNama!"
         }
 
+        // Header Notifikasi
+        binding.btnNotif.setOnClickListener {
+            val intent = Intent(this, NotificationActivity::class.java)
+            startActivity(intent)
+        }
+
         // Tombol Logout dengan AlertDialog
         binding.btnLogout.setOnClickListener {
             AlertDialog.Builder(this)
@@ -52,21 +59,39 @@ class MainActivity : AppCompatActivity() {
                 .show()
         }
 
-        // Tombol Menuju Katalog (FourthActivity)
+        // Grid 1: Katalog Menu (FourthActivity)
         binding.btnToFourth.setOnClickListener {
             val intent = Intent(this, FourthActivity::class.java)
             startActivity(intent)
         }
 
-        // Tombol Menuju Pesanan Saya (FifthActivity)
+        // Grid 2: Pesanan Saya (FifthActivity)
         binding.btnToFifth.setOnClickListener {
             val intent = Intent(this, FifthActivity::class.java)
             startActivity(intent)
         }
 
-        // Tombol Menuju Kamera & QR Code (ThirteenthActivity)
+        // Grid 3: Voucher PCR (PromoActivity)
+        binding.btnToPromo.setOnClickListener {
+            val intent = Intent(this, PromoActivity::class.java)
+            startActivity(intent)
+        }
+
+        // Grid 4: Lokasi Kafe (CafeInfoActivity)
+        binding.btnToCafeInfo.setOnClickListener {
+            val intent = Intent(this, CafeInfoActivity::class.java)
+            startActivity(intent)
+        }
+
+        // Grid 5: Kamera & QR (ThirteenthActivity)
         binding.btnToThirteenth.setOnClickListener {
-            val intent = Intent(this, com.example.mars_hafiz.pertemuan_13.ThirteenthActivity::class.java)
+            val intent = Intent(this, ThirteenthActivity::class.java)
+            startActivity(intent)
+        }
+
+        // Grid 6: Ulasan & Rating (ReviewActivity)
+        binding.btnToReview.setOnClickListener {
+            val intent = Intent(this, ReviewActivity::class.java)
             startActivity(intent)
         }
 
@@ -95,7 +120,11 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-        Log.e("onStart", "onStart: {MainActivity} terlihat di layar")
+        val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
+        val userNama = sharedPref.getString("user_nama", null)
+        if (!userNama.isNullOrEmpty()) {
+            binding.tvWelcome.text = "Selamat Datang, $userNama!"
+        }
     }
 
     override fun onDestroy() {

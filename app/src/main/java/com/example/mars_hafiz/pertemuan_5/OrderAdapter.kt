@@ -15,7 +15,8 @@ import java.util.Locale
 class OrderAdapter(
     private var listOrder: List<OrderModel>,
     private val onEditClick: (OrderModel) -> Unit,
-    private val onDeleteClick: (OrderModel) -> Unit
+    private val onDeleteClick: (OrderModel) -> Unit,
+    private val onItemClick: ((OrderModel) -> Unit)? = null
 ) : RecyclerView.Adapter<OrderAdapter.OrderViewHolder>() {
 
     class OrderViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -55,6 +56,10 @@ class OrderAdapter(
                 holder.tvOrderStatus.setTextColor(Color.parseColor("#EF6C00"))
                 holder.tvOrderStatus.setBackgroundColor(Color.parseColor("#FFF3E0"))
             }
+        }
+
+        holder.itemView.setOnClickListener {
+            onItemClick?.invoke(order)
         }
 
         holder.btnEditOrder.setOnClickListener {

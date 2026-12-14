@@ -17,7 +17,8 @@ class MenuAdapter(
     private var listMenu: List<MenuSupabaseModel>,
     private val onPesanClick: (MenuSupabaseModel) -> Unit,
     private val onEditClick: (MenuSupabaseModel) -> Unit,
-    private val onDeleteClick: (MenuSupabaseModel) -> Unit
+    private val onDeleteClick: (MenuSupabaseModel) -> Unit,
+    private val onItemClick: ((MenuSupabaseModel) -> Unit)? = null
 ) : RecyclerView.Adapter<MenuAdapter.MenuViewHolder>() {
 
     class MenuViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -47,6 +48,10 @@ class MenuAdapter(
         holder.tvDeskripsiMenu.text = menu.deskripsi
 
         holder.imgMenu.setImageResource(R.drawable.gadoca)
+
+        holder.itemView.setOnClickListener {
+            onItemClick?.invoke(menu)
+        }
 
         holder.btnPesanItem.setOnClickListener {
             onPesanClick(menu)

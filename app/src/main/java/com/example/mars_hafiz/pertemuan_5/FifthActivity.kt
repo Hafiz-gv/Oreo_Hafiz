@@ -53,7 +53,16 @@ class FifthActivity : AppCompatActivity() {
         orderAdapter = OrderAdapter(
             listOrder = emptyList(),
             onEditClick = { order -> showOrderDialog(order) },
-            onDeleteClick = { order -> confirmDeleteOrder(order) }
+            onDeleteClick = { order -> confirmDeleteOrder(order) },
+            onItemClick = { order ->
+                val intent = android.content.Intent(this, com.example.mars_hafiz.OrderDetailActivity::class.java)
+                intent.putExtra("NAMA_PEMESAN", order.nama_pemesan)
+                intent.putExtra("NAMA_MENU", order.nama_menu)
+                intent.putExtra("JUMLAH", order.jumlah)
+                intent.putExtra("TOTAL_HARGA", order.total_harga)
+                intent.putExtra("STATUS", order.status)
+                startActivity(intent)
+            }
         )
         binding.rvOrders.layoutManager = LinearLayoutManager(this)
         binding.rvOrders.adapter = orderAdapter
